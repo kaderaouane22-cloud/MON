@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>عباقرة منير — موقع خرافي</title>
+  <style>
+    :root{--bg:#000;--fg:#fff;--accent:#d4af37}
+    *{box-sizing:border-box}
+    body{margin:0;font-family: 'Segoe UI', Tahoma, Arial; background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased}
+    a{color:var(--fg); text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Hero */
+    .hero{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.65));pointer-events:none}
+    .hero-inner{position:relative;z-index:2}
+    h1{font-size:clamp(28px,5vw,56px);margin:0 0 12px}
+    p.lead{margin:0 0 18px;opacity:.92;font-size:18px}
+    .cta{display:inline-block;padding:12px 20px;border:2px solid var(--fg);border-radius:10px;font-weight:700}
+
+    /* Nav */
+    header{position:fixed;left:0;right:0;top:0;z-index:50;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);backdrop-filter:blur(4px)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+    .nav-links a{margin-left:14px}
+
+    /* Sections */
+    section{padding:70px 0}
+    .card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);padding:18px;border-radius:12px}
+    .grid{display:grid;gap:18px}
+
+    /* About */
+    .about-grid{grid-template-columns:280px 1fr;align-items:center}
+    .avatar{width:240px;height:240px;border-radius:12px;object-fit:cover;border:4px solid rgba(255,255,255,0.06)}
+
+    /* Films */
+    .films-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .film{display:flex;flex-direction:column}
+    .film img{width:100%;height:320px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .film h4{margin:6px 0}
+    .badge{display:inline-block;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    /* Stories */
+    .stories-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .story img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+    /* Dishes */
+    .dishes-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .dish img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+    /* Contact */
+    .contact-list li{margin-bottom:8px}
+
+    footer{padding:30px 0;text-align:center;opacity:.85}
+
+    /* Responsive */
+    @media(max-width:880px){.about-grid{grid-template-columns:1fr}.avatar{width:180px;height:180px;margin:0 auto}}
+
+    /* tiny interactions */
+    .hover-up{transition:transform .28s ease;will-change:transform}
+    .hover-up:hover{transform:translateY(-6px)}
+    .small{font-size:13px;opacity:.9}
+
+  </style>
+
+<!-- mounir-popup-css -->
+<style id="mounir-popup-style">
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+.mounir-popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  animation: mounir-fadeIn 0.8s ease;
+}
+.mounir-popup-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 650px;
+  display: flex;
+  gap: 20px;
+  box-shadow: 0 8px 35px rgba(0,0,0,0.45);
+  animation: mounir-bounceIn 0.9s;
+  direction: ltr; /* keep popup LTR for icons/inputs layout */
+  font-family: 'Poppins', sans-serif;
+}
+.mounir-popup-left { flex: 1; display:flex; justify-content:center; align-items:center; }
+.mounir-popup-image { width:180px; max-width:45%; }
+.mounir-popup-right { flex:1; text-align:center; }
+.mounir-popup-content h2 { margin-bottom:10px; color:#222; font-size:24px; font-weight:700; }
+.mounir-popup-content p { font-size:14px; color:#666; margin-bottom:16px; }
+.mounir-input-group { position:relative; margin:10px 0; text-align:left; }
+.mounir-input-group .mounir-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none; }
+.mounir-input-group input { width:100%; padding:12px 12px 12px 42px; border:1px solid #ddd; border-radius:10px; font-size:14px; }
+.mounir-glow-btn { background: linear-gradient(90deg, #28a745, #20c997); color:#fff; border:none; padding:12px; border-radius:10px; cursor:pointer; width:100%; font-size:16px; font-weight:600; transition:0.25s; box-shadow:0 6px 18px rgba(32,201,151,0.28); }
+.mounir-glow-btn:hover { transform:scale(1.03); box-shadow:0 10px 30px rgba(32,201,151,0.45); }
+
+@keyframes mounir-fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes mounir-bounceIn {
+  0% { transform: scale(0.6); opacity:0; }
+  60% { transform: scale(1.05); opacity:1; }
+  80% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+/* responsive */
+@media (max-width:760px) {
+  .mounir-popup-content { width:92%; flex-direction:column; padding:20px; }
+  .mounir-popup-left { display:none; } /* hide image on small screens */
+  .mounir-popup-content { direction: rtl; } /* keep RTL on mobile if site is RTL */
+}
+</style>
+</head>
+<body>
+
+<!-- mounir-popup-html -->
+<div id="mounir-popupForm" class="mounir-popup-overlay" style="display:flex;">
+  <div class="mounir-popup-content" role="dialog" aria-modal="true" aria-labelledby="mounir-popup-title">
+    <div class="mounir-popup-left">
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Character" class="mounir-popup-image">
+    </div>
+    <div class="mounir-popup-right">
+      <h2 id="mounir-popup-title">Register now</h2>
+      <p>Secure your spot in our upcoming live webinar</p>
+      <form id="mounir-registerForm" class="mounir-register-form" autocomplete="on">
+        <div class="mounir-input-group">
+          <span class="mounir-icon">👤</span>
+          <input type="text" name="name" required placeholder="Name">
+        </div>
+        <div class="mounir-input-group">
+          <span class="mounir-icon">👤</span>
+          <input type="text" name="surname" required placeholder="Surname">
+        </div>
+        <div class="mounir-input-group">
+          <span class="mounir-icon">✉️</span>
+          <input type="email" name="email" required placeholder="Ex. yourname@company.com">
+        </div>
+        <button type="submit" class="mounir-glow-btn">Next</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  <header>
+    <nav class="container">
+      <div class="logo small">عباقرة من الجزائر — منير أﻋوان</div>
+      <div class="nav-links small">
+        <a href="#about">من أنا</a>
+        <a href="#films">أفلام</a>
+        <a href="#stories">قصص</a>
+        <a href="#ideas">أفكار→مشاريع</a>
+        <a href="#dishes">أطباق</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center">
+      <div class="hero-inner container">
+        <h1>مرحباً بك في عالمي الرقمي — موقع خرافي</h1>
+        <p class="lead">قالب أنيق ومُصمم بالأسود والأبيض ليبرز المحتوى ويُبهر الزائرين.</p>
+        <a class="cta" href="#about">اكتشف المزيد</a>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="card about-grid">
+        <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="avatar">
+        <div>
+          <h2>من أنا — منير أﻋوان</h2>
+          <p>أنا عوان منير من الجزائر. عمري 16 سنة. أحب الإبداع، التصميم، وبرمجة الواجهات. هذا الموقع يعرض مجموعة من الأفكار، أفلام رائعة، قصص ملهمة، وصفات شهية، ومشروعات بدأت من فكرة صغيرة.</p>
+          <p class="small">الهوايات: مشاهدة أفلام ملهمة، قراءة قصص، وتجربة أطباق عالمية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h3>قائمة التواصل معي</h3>
+      <div class="card">
+        <ul class="contact-list">
+          <li><strong>الهاتف:</strong> <a href="tel:+213557083077">0557083077</a></li>
+          <li><strong>الإيميل:</strong> <a href="mailto:aouanemounir46@gmail.com">aouanemounir46@gmail.com</a></li>
+          <li><strong>فيسبوك:</strong> <a href="https://www.facebook.com/kady.aouane/photos" target="_blank">صفحتي على فيسبوك</a></li>
+          <li><strong>إنستغرام:</strong> <a href="https://www.instagram.com/mounir_mouni123" target="_blank">@mounir_mouni123</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="films" class="container">
+      <h3>10 أفلام أمريكية/أوروبية مدهشة</h3>
+      <p class="small">قائمة منتقاة لأفلام تشد المشاهد وتبهره — مع نبذة قصيرة ومصدر/بلد كل فيلم.</p>
+      <div class="grid films-grid" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
+
+        <!-- Each film: image, title, origin, short blurb -->
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1517604931442-7b7b8e2a2c95?auto=format&fit=crop&w=800&q=60" alt="Inception poster">
+          <h4>Inception — سراب الحقيقة</h4>
+          <div class="badge">الولايات المتحدة — 2010</div>
+          <p class="small">حلم داخل حلم؛ فيلم فكري بصري سيشعرك بالحيرة والدهشة.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=800&q=60" alt="The Prestige poster">
+          <h4>The Prestige — العرض المتقن</h4>
+          <div class="badge">المملكة المتحدة / الولايات المتحدة — 2006</div>
+          <p class="small">صراع ساحرَين يؤدي إلى نهاية صادمة ومبهرة.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="The Grand Budapest Hotel poster">
+          <h4>The Grand Budapest Hotel</h4>
+          <div class="badge">أوروبا (UK/GER) — 2014</div>
+          <p class="small">أسلوب ديكور فني وروح كوميدية سوداء تجعل كل لقطة لوحة فنية.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=60" alt="Blade Runner 2049 poster">
+          <h4>Blade Runner 2049</h4>
+          <div class="badge">الولايات المتحدة — 2017</div>
+          <p class="small">خيال علمي ساحر بصرياً وبعاطفة عميقة.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=800&q=60" alt="Parasite poster">
+          <h4>Parasite — طفيلي</h4>
+          <div class="badge">كوريا الجنوبية (إضافة أوروبية أمريكية) — 2019</div>
+          <p class="small">دراما اجتماعية مشوقة ونهاية لا تُنسى.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=60" alt="The Imitation Game poster">
+          <h4>The Imitation Game</h4>
+          <div class="badge">المملكة المتحدة / الولايات المتحدة — 2014</div>
+          <p class="small">قصة حقيقية عن عبقرية وأخلاقيات الحرب والعزلة.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="Mad Max Fury Road poster">
+          <h4>Mad Max: Fury Road</h4>
+          <div class="badge">أستراليا / الولايات المتحدة — 2015</div>
+          <p class="small">أكشن بصري عارم ومشاهد ستبقى في الذاكرة.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=60" alt="Amélie poster">
+          <h4>Amélie — أميلي</h4>
+          <div class="badge">فرنسا — 2001</div>
+          <p class="small">قصة فرنسية ساحرة مليئة بالحنان والخيال اليومي.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=60" alt="The Dark Knight poster">
+          <h4>The Dark Knight — فارس الظلام</h4>
+          <div class="badge">الولايات المتحدة — 2008</div>
+          <p class="small">مزيج من الدراما والجريمة وبطولة لا تُنسى لجوكِر.</p>
+        </div>
+
+        <div class="film card hover-up">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=60" alt="La Haine poster">
+          <h4>La Haine — الكراهية</h4>
+          <div class="badge">فرنسا — 1995</div>
+          <p class="small">دراما فرنسية قوية تُبرز توتر المدن والهوية.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="stories" class="container">
+      <h3>أفضل 10 قصص ملهمة في العالم</h3>
+      <p class="small">قائمة قصيرة لكل قصة، ومؤلفها، وصورة توضيحية (استبدل الصور بروابطك المفضلة لاحقاً).</p>
+      <div class="grid stories-grid" style="grid-template-columns:repeat(3,1fr)">
+
+        <!-- repeat for 10 stories -->
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=800&q=60" alt="Story 1">
+          <h4>الأمير الصغير — أنطوان دو سانت إكزوبيري</h4>
+          <p class="small">قصة بلطفٍ فلسفي تُعلمنا عن الصداقة والحياة.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=60" alt="Story 2">
+          <h4>العراب — ماريو بوزو</h4>
+          <p class="small">ملحمة عائلية ودراما قوة وتأثير.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=60" alt="Story 3">
+          <h4>مئة عام من العزلة — غابرييل غارسيا ماركيز</h4>
+          <p class="small">رواية سحرية عن العائلة والزمن.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1515165562835-cf6b7d1a0d6f?auto=format&fit=crop&w=800&q=60" alt="Story 4">
+          <h4>هاري بوتر وحجر الفيلسوف — ج. ك. رولينغ</h4>
+          <p class="small">بداية عالم سحري خيالي أثّر الملايين.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=60" alt="Story 5">
+          <h4>قصة مدينتين — تشارلز ديكنز</h4>
+          <p class="small">تحفة أدبية عن الثورة والتضحية.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=800&q=60" alt="Story 6">
+          <h4>الطاعون — ألبير كامو</h4>
+          <p class="small">قصة رمزية عن المعنى والإنسانية.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60" alt="Story 7">
+          <h4>الحياة التي نريدها — (مجموعة قصص قصيرة)</h4>
+          <p class="small">قصص قصيرة ملهمة عن الأمل والاختيارات.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=60" alt="Story 8">
+          <h4>الغريب — ألبير كامو</h4>
+          <p class="small">رواية فلسفية موجعة عن العزلة والوعي.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=60" alt="Story 9">
+          <h4>الملك لير — وليم شكسبير</h4>
+          <p class="small">مأساة إنسانية كلاسيكية عن السلطة والعائلة.</p>
+        </div>
+
+        <div class="story card hover-up">
+          <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=800&q=60" alt="Story 10">
+          <h4>رحلة إلى قلب الليل — لويس فيرن</h4>
+          <p class="small">قصة مغامرة وفكاهة ورؤى عن الطبيعة البشرية.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ideas" class="container">
+      <h3>كيف تحولت فكرة صغيرة إلى مشروع خيالي (دراسة تفصيلية)</h3>
+      <div class="card">
+        <h4>الفكرة — تطبيق مشاركة وصفات محلية مميزة</h4>
+        <p>1. الوصف المختصر: منصة بسيطة تسمح للمستخدمين بنشر وصفاتهم المحلية مع صور وقصص أصل الطبق.</p>
+        <p>2. البحث: بدأت بمقابلة 30 مستخدماً محتملاً لمعرفة حاجاتهم (سهولة الاستخدام، تصنيف الوصفات، إمكانية تحميل الصور).</p>
+        <p>3. التصميم: أنشئنا واجهة أساسية بالأسود والأبيض لتركيز الانتباه على الصور والوصفات. واجهة نشر سريعة وبسيطة.</p>
+        <p>4. التقنية: استخدام قاعدة بيانات بسيطة (مثل Firebase أو SQLite) لتخزين الوصفات، وواجهة ويب متجاوبة. أُطلق MVP خلال 6 أسابيع.</p>
+        <p>5. النمو: ترويج عن طريق مجموعات الطبخ المحلية، وتسليم وصفات مميزة في صفحة "الوصفات الشعبية"، ثم إضافة إمكانية تقييم ومشاركة.</p>
+        <p>6. الإيرادات: إعلانات مدمجة، وصفات مميزة مدفوعة، وشراكات مع مطاعم محلية.</p>
+        <p>7. الدروس: اختبر الفكرة بسرعة، استمع للمستخدمين، وركّز على تجربة الصورة والنص لأنهما ما يجذب الزوار.</p>
+      </div>
+    </section>
+
+    <section id="dishes" class="container">
+      <h3>أفضل الأطباق الشهية مع من ابتكرها</h3>
+      <p class="small">مجموعة من 10 أطباق عالمية لذيذة مع نبذة عن منشئها أو بلد المنشأ.</p>
+      <div class="grid dishes-grid" style="grid-template-columns:repeat(3,1fr);margin-top:14px">
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1604908177522-8f17d7b6a3f0?auto=format&fit=crop&w=800&q=60" alt="Pizza">
+          <h4>Pizza مارغريتا — إيطاليا</h4>
+          <p class="small">طبق كلاسيكي يعود أصله إلى نابولي، سهل ومحبوب حول العالم.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1543779502-3b3c0d6f8c9f?auto=format&fit=crop&w=800&q=60" alt="Sushi">
+          <h4>Sushi — اليابان</h4>
+          <p class="small">من المطبخ الياباني التقليدي، تم تطويره لشكلٍ راقٍ وفني.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=60" alt="Bouillabaisse">
+          <h4>Bouillabaisse — فرنسا (مرسى البحر)</h4>
+          <p class="small">حساء سمك فرنسي تقليدي من الساحل الجنوبي.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1604908177522-8f17d7b6a3f0?auto=format&fit=crop&w=800&q=60" alt="Tacos">
+          <h4>Tacos — المكسيك</h4>
+          <p class="small">طبق شارع مكسيكي متعدد النكهات ويُقدم بأنواع عديدة.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60" alt="Paella">
+          <h4>Paella — إسبانيا</h4>
+          <p class="small">طبق أرز إسباني غني بالمأكولات البحرية والخضار.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=60" alt="Ratatouille">
+          <h4>Ratatouille — فرنسا</h4>
+          <p class="small">طبق خضروات بسيط وأنيق من جنوب فرنسا.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1543779502-3b3c0d6f8c9f?auto=format&fit=crop&w=800&q=60" alt="Steak">
+          <h4>Steak — تقليدي (أمريكي/أوروبي)</h4>
+          <p class="small">شريحة لحم مشوية تحظى بشعبية عالمية.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1604908177522-8f17d7b6a3f0?auto=format&fit=crop&w=800&q=60" alt="Baklava">
+          <h4>Baklava — بلاد الشام/التركية</h4>
+          <p class="small">حلوى تقليدية بعسل ومكسرات، تراث لذيذ.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60" alt="Crepe">
+          <h4>Crêpe — فرنسا</h4>
+          <p class="small">فطور أو حلوى رقيقة يمكن حشوها بآلاف النكهات.</p>
+        </div>
+
+        <div class="dish card hover-up">
+          <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=60" alt="Ceviche">
+          <h4>Ceviche — بيرو</h4>
+          <p class="small">طبق بحرية طازج بنكهة الليمون والتوابل.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="container small">مصمم بعناية — منير أﻋوان © 2025</div>
+    </footer>
+  </main>
+
+  <script>
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      })
+    })
+  </script>
+
+<!-- mounir-popup-js -->
+<script id="mounir-popup-script">
+document.addEventListener('DOMContentLoaded', function(){
+  try {
+    var overlay = document.getElementById('mounir-popupForm');
+    var form = document.getElementById('mounir-registerForm');
+    // show only if not seen before (localStorage)
+    var seen = false;
+    try { seen = localStorage.getItem('mounir_popup_seen') === '1'; } catch(e){ seen = false; }
+    if (!overlay) return;
+    if (seen) {
+      // hide overlay if previously seen
+      overlay.style.display = 'none';
+      return;
+    } else {
+      overlay.style.display = 'flex';
+    }
+
+    // prevent page scrolling while popup is visible
+    var prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      try { localStorage.setItem('mounir_popup_seen','1'); } catch(e) {}
+      // optionally you can collect data here and send to server via fetch
+      overlay.style.display = 'none';
+      document.documentElement.style.overflow = prevOverflow || '';
+      // focus first focusable element on page
+      var focusable = document.querySelector('a, button, input, [tabindex]:not([tabindex="-1"])');
+      if (focusable) focusable.focus();
+    });
+  } catch(err) {
+    console.error('mounir popup error', err);
+  }
+});
+</script>
+
+</body>
+</html>
